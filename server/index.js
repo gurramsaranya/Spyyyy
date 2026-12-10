@@ -7,6 +7,8 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_FILE = path.join(__dirname, 'state.json');
+const DIST_DIR = path.resolve(__dirname, '..', 'dist');
+const INDEX_HTML = path.join(DIST_DIR, 'index.html');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -71,6 +73,17 @@ app.post('/api/reset', (_req, res) => {
     return res.status(500).json({ ok: false, message: String(err) });
   }
 });
+
+// Serve production Vite build & React Router SPA fallback (Express 5 compatible)
+if (fs.existsSync(INDEX_HTML)) {
+  app.use(express.static(DIST_DIR));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api')) {
+      return next();
+    }
+    return res.sendFile(INDEX_HTML);
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`[JEEVANSETU API] Listening on http://localhost:${PORT}`);
