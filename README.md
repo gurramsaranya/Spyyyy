@@ -1,158 +1,50 @@
-# 🧭 Tourist Guide – Your Personal Travel Companion
+# JEEVANSETU AI
+### Autonomous Emergency Response & Supply Chain Logistics Swarm
+**"When Disaster Strikes, Every Second Counts."**  
+*Built for PromptWars × NIAT Annamacharya Hackathon*
 
-> **"Explore More, Worry Less"**  
-> A modern, responsive, interactive full-stack travel guide booking web application connecting tourists with verified local guides across India.
-
----
-
-## 🌟 Overview & Hackathon Objectives
-
-Traveling to unfamiliar destinations often presents tourists with challenges: navigating intricate temple darshan queues, finding authentic local cuisine without middleman surcharges, negotiating fair transport fares, and ensuring safety.
-
-**Tourist Guide** bridges this gap by connecting travelers with **government-licensed, verified local guides**. The application provides end-to-end trip planning: from destination discovery and verified guide comparison, to transparent budget calculation, customized day-wise itineraries, real-time in-app chat, and verified post-trip reviews.
+> **CONNECT HELP. OPTIMISE RELIEF. SAVE TIME. SUPPORT LIVES.**
 
 ---
 
-## 👥 Three Specialized User Roles
+## Overview
 
-### 1. 🧳 Tourist
-- **Destination Discovery**: Search and filter by name (Tirupati, Hyderabad, Goa, Jaipur, Kerala, Bengaluru), theme, and budget.
-- **Guide Exploration**: Compare verified local guides by language, ratings, experience, and transparent daily fees.
-- **Booking Engine**: Choose travel dates, traveler count, select services, and view real-time cost estimates. Overlap prevention blocks conflicting dates.
-- **Complete Trip Itineraries**: View day-wise sightseeing timelines, food recommendations (pure veg vs regional delicacies), hotel recommendations (budget vs mid-range), and local transport tips.
-- **Interactive Budget Planner**: Compare target budget against itemized expense projections with instant surplus/deficit indicator.
-- **In-App Messaging**: Real-time communication with guides for meeting points and special dietary/accessibility requirements.
-- **Verified Reviews**: Submit 5-star ratings and multi-criteria feedback (guide behavior, pricing fairness, and trip experience) for completed bookings.
+JEEVANSETU AI is an intelligent multi-agent emergency response and humanitarian logistics command platform designed for flood and disaster relief coordination. It demonstrates six specialised collaborative AI agents working together across a **12-step autonomous workflow** using a clearly labelled **SIMULATED DATA** flood scenario in **Rajampet, Andhra Pradesh** (2,500 affected people, 5 community clusters, 3 regional warehouses, 5 relief vehicles, and 1 reported blocked road).
 
-### 2. 🗺️ Local Guide
-- **Guide Profile Management**: Showcase experience, spoken languages, specialized circuits, daily fees, and bio.
-- **Verification Submission**: Upload official tourist license numbers and government credentials for administrative inspection.
-- **Booking Requests Inbox**: Review incoming tourist requests with full traveler details, and accept or decline with 1 click.
-- **Dynamic Status Progression**: Transition trips from `Pending` &rarr; `Accepted` &rarr; `In Progress` &rarr; `Completed`.
-- **Itinerary Builder & Manager**: Prepare day-by-day sightseeing activities with visiting times, authentic restaurant tips, hotel suggestions, and 24/7 emergency contacts.
-- **Earnings Calculator**: Real-time tracking of confirmed completed earnings and active tour estimates.
+## Six Collaborative AI Agents
 
-### 3. 🛡️ System Administrator
-- **KPI Metrics Dashboard**: Real-time overview of active tourists, registered guides, pending verifications, and booking volume.
-- **Guide Verification Queue**: Inspect submitted ID proof licenses (e.g. State Tourism Registration, Central Guide Licenses) and approve/reject credentials.
-- **Review Moderation**: Oversight of all tourist feedback with 1-click moderation flags to maintain community standards.
-- **Destination Catalog**: Add new destination listings with attractions, indicative budgets, and duration recommendations.
+1. **Disaster Intelligence Agent** (`src/engine/weatherService.ts`, `swarmOrchestrator.ts`) — Analyses emergency reports, monitors Open-Meteo weather telemetry (with simulated fallback), identifies affected areas, and aggregates survival needs.
+2. **Supply Intelligence Agent** — Tracks regional suppliers and 3 warehouse inventories (Kadapa, Tirupati, Rayachoti), flags deficits, and enforces a strict non-negative stock lock.
+3. **Geospatial Route Optimisation Agent** (`src/engine/routingEngine.ts`) — Runs shortest-path Dijkstra routing across the regional road network, strictly avoiding reported blocked corridors (Cheyyeru River Causeway / NH-716 Bridge) and clearly distinguishing simulated routes from field-verified routes.
+4. **Fleet Management Agent** — Tracks 5 relief vehicles (`Available`, `Assigned`, `In Transit`, `Delivered`, `Maintenance`), checks cargo capacity limits, and prevents conflicting assignments.
+5. **Humanitarian Resource Allocation Agent** (`src/engine/priorityEngine.ts`) — **People First Priority Engine** using transparent weighted scoring across Affected Population (25%), Medical Urgency (25%), Supply Shortage (20%), Vulnerability Index (15%), and Isolation Hours (15%).
+6. **Master Orchestrator Agent** (`src/engine/swarmOrchestrator.ts`) — Coordinates all 5 specialist agents across the 12-step workflow, prevents duplicate relief orders, logs inter-agent messages, requires **Human Operator Approval** before real-world dispatch, and generates an integrated operational report.
 
----
+## Running the Application
 
-## 🏆 Hackathon Interactive Demonstration Walkthrough (9 Steps)
-
-The application features a built-in **"Hackathon Evaluation Assistant & Quick Role Switcher"** at the top of every screen:
-
-1. **Step 1 (Tourist)**: Search **"Tirupati"** to explore attractions (Venkateswara Temple, Silathoranam, Chandragiri Fort) and indicative budgets.
-2. **Step 2 (Tourist)**: Filter and compare local guides specialized in Tirupati.
-3. **Step 3 (Tourist)**: Inspect **Venkatesh Rao's** verified profile, experience (12 years), languages, fee inclusions/exclusions, and guest reviews.
-4. **Step 4 (Tourist)**: Request a 2-day guided tour with transparent price breakdown and submit request.
-5. **Step 5 (Guide)**: Switch to Guide **Venkatesh Rao** via the top demo switcher, open the booking inbox, and click **"Accept Booking"**.
-6. **Step 6 (Guide)**: Open the **Itinerary Builder** and customize Day 1 (Tirumala darshan & Annaprasadam) and Day 2 (Chandragiri & Talakona).
-7. **Step 7 (Tourist)**: Switch back to Tourist **Rahul Sharma**, view the personalized day-wise itinerary and test the **Interactive Budget Planner**.
-8. **Step 8 (Admin)**: Switch to **Admin** to inspect pending guide verification requests (e.g. *Sneha Patel*), review credentials, and approve.
-9. **Step 9 (Tourist)**: Transition trip to completed, then open the review modal to rate the guide across behavior, pricing, and overall trip experience!
-
-*Bonus: A "Reset Demo Data" button in the demo bar allows judges to reset the entire database to the initial seed state at any time.*
-
----
-
-## 🛠️ Technology Stack
-
-- **Frontend Framework**: React 19 with Vite 6 (ultra-fast Hot Module Replacement)
-- **Styling**: Tailwind CSS v4 with custom responsive utilities, gradients, and typography
-- **Routing**: React Router DOM v7 (SPA with protected role-based views)
-- **Icons**: Lucide React
-- **Animations & Delight**: Canvas Confetti & subtle CSS keyframe animations
-- **Backend & Database**: Supabase (`@supabase/supabase-js`)
-  - Includes full `supabase-schema.sql` with PostgreSQL tables, foreign keys, triggers, and Row Level Security (RLS) policies.
-  - Zero-friction **Interactive Demo Mode**: Seamlessly falls back to reactive `localStorage` if Supabase keys are not set, ensuring a 100% reliable hackathon presentation.
-- **Deployment**: Vercel-ready with single-page app routing redirects configured in `vercel.json`.
-
----
-
-## 🚀 Getting Started Locally
-
-### Prerequisites
-- Node.js (v18 or higher recommended)
-- npm (v9 or higher)
-
-### Installation
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/tourist-guide.git
-cd "tourist guidence"
-
 # Install dependencies
 npm install
 
-# Start development server
+# Run Frontend (Vite on http://localhost:3000)
 npm run dev
-```
 
-The application will start immediately at `http://localhost:3000`.
+# Or run Full-Stack (Express API on :4000 + Vite on :3000)
+npm run dev:full
 
-### Production Build
-```bash
-# Build optimized production bundle
+# Typecheck & Production Build
 npm run build
-
-# Preview production build locally
-npm run preview
 ```
 
----
+## Key Features Implemented
 
-## 🗄️ Supabase Configuration (Optional for Cloud Database)
-
-To connect your live Supabase cloud database:
-
-1. Create a project at [supabase.com](https://supabase.com).
-2. Go to the **SQL Editor** in your Supabase dashboard.
-3. Open `supabase-schema.sql` from this repository, paste the contents, and run it. This creates:
-   - `profiles`
-   - `destinations`
-   - `guides`
-   - `bookings`
-   - `itineraries`
-   - `reviews`
-   - `messages`
-   - Complete Row Level Security (RLS) policies.
-4. Copy your project credentials into `.env`:
-```env
-VITE_SUPABASE_URL=https://your-project-id.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-public-key
-```
-5. Restart your development server (`npm run dev`). The app will detect your keys and connect directly!
-
----
-
-## 🌐 Deploying to Vercel
-
-1. Push your project code to GitHub:
-```bash
-git init
-git add .
-git commit -m "feat: Tourist Guide application prototype"
-git branch -M main
-git remote add origin https://github.com/your-username/tourist-guide.git
-git push -u origin main
-```
-2. Go to [vercel.com](https://vercel.com) and click **"Add New Project"**.
-3. Import your GitHub repository.
-4. Framework preset: **Vite**.
-5. (Optional) Add your `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` environment variables.
-6. Click **Deploy**. Vercel will build and serve your app globally in seconds!
-
----
-
-## 🛡️ Hackathon Prototype & Security Notice
-
-- **Payment Processing**: For the college hackathon demonstration, the booking process displays realistic, transparent cost estimates without charging real credit cards.
-- **Accommodation & Dining**: Hotels and restaurants displayed are curations made by verified local guides. Direct booking is handled with the respective establishments.
-- **Privacy**: Contact phone numbers and license documents in demo mode are synthetic and protected.
-
----
-
-Developed with ❤️ for the College Hackathon.
+- **Landing Page (`/`)**: Hero banner, platform KPIs, How It Works, 6 AI Agents overview, Humanitarian Mission.
+- **Command Centre Dashboard (`/dashboard`)**: One-Click **"INITIATE AUTONOMOUS EMERGENCY RESPONSE"**, 12-step live execution feed, Human Approval Gate (Approve / Reject), People First Priority breakdown, Critical Alerts, and **RESET SIMULATION**.
+- **Emergency Intelligence (`/emergencies`)**: Create new emergency reports, live Open-Meteo weather integration with simulated fallback, status management.
+- **Live Operations Map (`/map`)**: Interactive Leaflet + OpenStreetMap map with Warehouses, Priority Communities, Simulated Vehicle Positions, Reported Blocked Roads, and Optimised Detour Routes + Road Blockage toggles.
+- **Supply Chain Management (`/supplies`)**: Warehouse stock monitoring, supplier details, inline inventory updates, shortage alerts.
+- **Fleet Management (`/fleet`)**: Vehicle roster, cargo capacities, simulated positions, conflict-free status controls.
+- **AI Agent Network (`/agents`)**: Visual collaboration pipeline, live agent state cards, and agent-to-agent communication log.
+- **Delivery Management (`/deliveries`)**: Explainable AI dispatch reasoning, manual order creation (with stock & conflict guards), status progression (`Pending Approval` → `Approved` → `In Transit` → `Delivered`).
+- **AI Emergency Assistant (`/assistant`)**: Grounded operator chat interface answering questions strictly from live application state.
+- **Analytics, What-If Simulator & Reports (`/analytics`)**: Interactive What-If stress simulator (warehouse offline, extra blocked road, vehicle breakdown, demand surge, severe weather), Recharts visualizations, and downloadable Markdown operational report.
